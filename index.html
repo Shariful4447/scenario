@@ -40,7 +40,7 @@
             border: 1px solid rgba(255,255,255,0.1);
         }
 
-        /* Narrative Side */
+        /* Narrative Side - Simplified */
         .narrative-panel {
             flex: 1;
             padding: 50px;
@@ -48,6 +48,10 @@
             flex-direction: column;
             justify-content: space-between;
             border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .scenario-content {
+            margin-top: 15vh; /* Pushes the title down slightly */
         }
 
         .scenario-pill {
@@ -64,15 +68,10 @@
         }
 
         h1 {
-            font-size: 2.5rem;
-            margin: 0 0 20px 0;
+            font-size: 3.5rem; /* Made the title much larger since description is gone */
+            margin: 0;
             line-height: 1.2;
-        }
-
-        p.description {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            line-height: 1.6;
+            color: var(--text-main);
         }
 
         .controls {
@@ -149,6 +148,18 @@
             gap: 15px;
         }
 
+        /* Scrollbar styling for chat window */
+        .chat-window::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-window::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-window::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
         .msg {
             max-width: 85%;
             padding: 12px 16px;
@@ -195,7 +206,7 @@
             width: 80%;
             text-align: center;
             color: white;
-            animation: popIn 0.5s 1.5s ease-out forwards;
+            animation: popIn 0.5s 2.0s ease-out forwards; /* Delayed slightly for longer text */
             opacity: 0;
             transform: scale(0.9);
         }
@@ -205,22 +216,9 @@
             box-shadow: 0 10px 15px rgba(239, 68, 68, 0.3);
         }
 
-        .warning-note {
-            background-color: #f59e0b; /* Amber/Orange */
-            box-shadow: 0 10px 15px rgba(245, 158, 11, 0.3);
-        }
-
         .success-note {
             background-color: var(--success-green);
             box-shadow: 0 10px 15px rgba(16, 185, 129, 0.3);
-        }
-
-        @keyframes fadeIn {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes popIn {
-            to { opacity: 1; transform: scale(1); }
         }
 
         @keyframes fadeIn {
@@ -236,11 +234,11 @@
 
     <div class="container">
         <div class="narrative-panel">
-            <div id="narrative-content">
+            <div id="narrative-content" class="scenario-content">
                 </div>
             <div class="controls">
                 <button class="btn-secondary" id="btn-prev" onclick="prevScenario()">Previous</button>
-                <button class="btn-primary" id="btn-next" onclick="nextScenario()">Next Scenario</button>
+                <button class="btn-primary" id="btn-next" onclick="nextScenario()">The Solution ➔</button>
             </div>
         </div>
 
@@ -257,46 +255,23 @@
     <script>
         const scenarios = [
             {
-                tag: "Scenario 1",
-                title: "The Housing Dilemma",
-                description: "Maria, a single mother in Texas, seeks a housing subsidy. The AI delivers a rigid denial with zero explanation. Frustrated and uncertain, she cannot verify the rule or appeal the decision because the AI is an opaque Black Box.",
+                tag: "The Problem",
+                title: "The Housing Subsidy",
+                // Notice the description field is completely gone now
                 chat: [
-                    { type: 'user', text: "Do I qualify for the new housing subsidy program?" },
-                    { type: 'bot', text: "You do not meet the eligibility requirements for this subsidy.", delay: 0.8 }
+                    { type: 'user', text: "My name is Maria, I am a teacher and a single mother. Now because of the increase in housing costs, it's a little bit difficult to maintain the cost. Am I eligible for any housing subsidy?" },
+                    { type: 'bot', text: "You do not meet the eligibility requirements for this subsidy.", delay: 1.5 }
                 ],
-                overlay: "<div class='note-card warning-note'>⚠️ Warning: Black Box AI. Zero transparency or appeal paths provided.</div>"
+                overlay: "<div class='note-card danger-note'>⚠️ Black Box AI. Zero transparency or appeal paths.</div>"
             },
             {
-                tag: "Scenario 2",
-                title: "Geographic Inconsistency",
-                description: "David (NSW) gets a great experience with links. His brother Jonas (Victoria) asks the exact same question but gets a useless redirection. Trust in public institutions currently depends entirely on geographical luck.",
-                chat: [
-                    { type: 'user', text: "How do I register my vehicle? (Jonas - Victoria)" },
-                    { type: 'bot', text: "Please visit your local office.", delay: 0.8 },
-                    { type: 'user', text: "How do I register my vehicle? (David - NSW)", delay: 2.0 },
-                    { type: 'bot', text: "Here are the steps to register. 1. Gather documents. 2. Submit online. <br><a href='#' class='source-link'>View Registration Portal</a>", delay: 2.8 }
-                ],
-                overlay: "<div class='note-card warning-note'>⚠️ Warning: Geographic Inconsistency. Equal citizens receiving unequal public service.</div>"
-            },
-            {
-                tag: "Scenario 3",
-                title: "The Tax Advice Confusion",
-                description: "Lara asks about home-office deductions. The AI sounds confident and precise. However, because there are no timestamps or sources, she doesn't realize the AI is giving her outdated information.",
-                chat: [
-                    { type: 'user', text: "Can I deduct my home-office expenses for this year?" },
-                    { type: 'bot', text: "Yes, you can deduct up to €1,200 per year for home-office expenses.", delay: 0.8 }
-                ],
-                overlay: "<div class='note-card danger-note'>🚨 Danger: Missing timestamps. Lara just received illegal tax advice.</div>"
-            },
-            {
-                tag: "Scenario 4",
+                tag: "The Goal",
                 title: "Building Long-Term Trust",
-                description: "The ideal future: Consistent, systematic transparency. By integrating citations and expandable links, the AI proves its temporal validity and builds long-term democratic confidence.",
                 chat: [
                     { type: 'user', text: "What are the rules for parental leave?" },
-                    { type: 'bot', text: "Based on the 2024 Employment Act, eligible employees receive up to 12 weeks of leave. <br><a href='#' class='source-link'>[1] 2024 Employment Act Sec. 4</a>", delay: 0.8 }
+                    { type: 'bot', text: "Based on the 2024 Employment Act, eligible employees receive up to 12 weeks of leave [1]. <br><a href='#' class='source-link'>[1] 2024 Employment Act Sec. 4</a>", delay: 0.8 }
                 ],
-                overlay: "<div class='note-card success-note'>✅ Success: Verifiable AI. Citing official policy builds long-term democratic trust.</div>"
+                overlay: "<div class='note-card success-note'>✅ Verifiable AI. Citing official policy builds democratic trust.</div>"
             }
         ];
 
@@ -305,11 +280,10 @@
         function renderScenario(index) {
             const data = scenarios[index];
             
-            // Render Narrative
+            // Render Narrative (Title ONLY)
             document.getElementById('narrative-content').innerHTML = `
                 <div class="scenario-pill">${data.tag}</div>
                 <h1>${data.title}</h1>
-                <p class="description">${data.description}</p>
             `;
 
             // Render Chat
@@ -325,6 +299,11 @@
                 chatWindow.appendChild(div);
             });
 
+            // Scroll to bottom of chat if it gets long
+            setTimeout(() => {
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }, (data.chat[data.chat.length - 1].delay * 1000) + 100);
+
             // Render Overlay
             document.getElementById('danger-overlay').innerHTML = data.overlay ? data.overlay : '';
 
@@ -332,7 +311,7 @@
             document.getElementById('btn-prev').style.opacity = index === 0 ? '0.3' : '1';
             document.getElementById('btn-prev').style.pointerEvents = index === 0 ? 'none' : 'auto';
             
-            document.getElementById('btn-next').innerText = index === scenarios.length - 1 ? 'Start Defense' : 'Next Scenario';
+            document.getElementById('btn-next').innerText = index === scenarios.length - 1 ? 'Start Defense' : 'The Solution ➔';
         }
 
         function nextScenario() {
@@ -340,7 +319,7 @@
                 currentIndex++;
                 renderScenario(currentIndex);
             } else {
-                alert("This would seamlessly transition back to your Canva slide!");
+                alert("Transitioning back to your presentation...");
             }
         }
 
